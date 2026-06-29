@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-iron text-white font-body antialiased;
+  }
+
+  ::selection {
+    @apply bg-ember/30 text-white;
+  }
+}
+
+@layer components {
+  .section-divider {
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+  }
+
+  .section-divider-reverse {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 85%);
+  }
+
+  .glow-border {
+    @apply border border-white/10 transition-all duration-300;
+  }
+
+  .glow-border:hover {
+    @apply border-ember/50;
+    box-shadow: 0 0 24px rgba(225, 29, 72, 0.15), inset 0 0 24px rgba(225, 29, 72, 0.05);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-ember to-red-400;
+  }
+}
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+}
